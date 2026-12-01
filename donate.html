@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Support Danishwer</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://danishwer.com/donate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danishwer">
+<meta property="og:title" content="Support Danishwer">
+<meta property="og:description" content="Four ways to take part: mentor a student, open a door for a graduate, advise us, or support a student’s education.">
+<meta property="og:url" content="https://danishwer.com/donate.html">
+<meta property="og:image" content="https://danishwer.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <meta name="description" content="Four ways to take part: mentor a student, open a door for a graduate, advise us, or support a student’s education.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,8 +89,8 @@ header.nav{position:fixed;top:0;left:0;right:0;z-index:100}
 .mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(250,251,252,.97);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
-.mobile-menu.open{opacity:1;pointer-events:auto}
+  gap:6px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;padding:20px}
+.mobile-menu.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s}
 .mobile-menu a.nav-link{font-family:"Fraunces";font-size:1.6rem;padding:10px 20px;
   color:var(--ink);border-radius:16px;transition:.2s}
 .mobile-menu a.nav-link:hover,.mobile-menu a.nav-link.active{color:var(--blue);background:rgba(37,99,235,.07)}
@@ -103,8 +114,9 @@ footer a:hover{color:#fff}
 .foot-call:hover{background:rgba(47,168,98,.24);color:#a3f0c3!important}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:50px;padding-top:22px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  font-size:.84rem;color:#5c6b82}
+  font-size:.84rem;color:#9aa8bf}
 
+@media(max-width:900px){body{padding-bottom:84px}}
 /* FAB */
 .fab{position:fixed;bottom:22px;right:22px;z-index:90;display:none;align-items:center;
   gap:9px;background:var(--grad);color:#fff;padding:14px 22px;border-radius:999px;
@@ -278,7 +290,7 @@ footer a:hover{color:#fff}
     <div class="cards-auto"><div class="c-card reveal"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></div><h3>Mentor a student</h3><p>Share your experience through talks or one-to-one guidance.</p></div><div class="c-card reveal"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
   <rect width="20" height="14" x="2" y="6" rx="2" /></svg></div><h3>Open a door for a graduate</h3><p>Offer an internship or a first job to a student finishing their degree.</p></div><div class="c-card reveal"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
   <path d="M9 18h6" />
-  <path d="M10 22h4" /></svg></div><h3>Advise us</h3><p>Help us build Danishwer properly with your professional experience.</p></div><div class="c-card reveal"><div class="c-icon green"><svg viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></div><h3>Support a student’s education</h3><p>Help a capable student stay in class. Write to us and we will talk it through.</p></div></div>
+  <path d="M10 22h4" /></svg></div><h3>Advise us</h3><p>Help us build Danishwer properly with your professional experience.</p></div><div class="c-card reveal"><div class="c-icon green"><svg viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></svg></div><h3>Support a student’s education</h3><p>Help a capable student stay in class for the whole degree. Ask for a call and we will talk it through.</p></div></div>
   </div>
 </section>
 
@@ -298,7 +310,7 @@ footer a:hover{color:#fff}
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
-  <path d="M16 17H8" /></svg></div><h3>Documented and reported</h3><p>Every case is documented and reported back to our supporters.</p></div></div>
+  <path d="M16 17H8" /></svg></div><h3>Documented and reported</h3><p>Every case is documented, and each student&#8217;s progress is followed through the degree.</p></div></div>
   </div>
 </section>
 
@@ -306,7 +318,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="cta-band reveal">
       <h2>Let us talk</h2>
-      <p>Write to us at danishweredu@gmail.com or call +92 332 5031997. We will reply personally.</p>
+      <p>To support a student, ask for a call. Write to danishweredu@gmail.com or call +92 332 5031997 with a time that suits you. We will explain how it works and share the organisation&#8217;s account details with you personally.</p>
       <div class="cta-row"><a class="btn btn-ghost" href="mailto:danishweredu@gmail.com">Email us</a><a class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.6)" href="tel:+923325031997">Call us</a></div>
     </div>
   </div>
@@ -328,7 +340,7 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h5>Our work</h5>
-        <a href="programs.html">How It Works</a><a href="programs.html">Who We Support</a>
+        <a href="programs.html">How It Works</a><a href="programs.html#criteria">Who We Support</a>
         <a href="apply.html">Applications</a>
       </div>
       <div>
@@ -339,7 +351,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 Danishwer. All rights reserved.</span>
-      <span>Verified &bull; Transparent &bull; Accountable</span>
+      <span>Every case verified. Every fee paid directly to the university.</span>
     </div>
   </div>
 </footer>
@@ -351,9 +363,12 @@ footer a:hover{color:#fff}
   // mobile menu
   var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu'),close=document.getElementById('mCloseBtn');
   if(burger&&mm){
-    burger.addEventListener('click',function(){mm.classList.toggle('open');});
-    if(close)close.addEventListener('click',function(){mm.classList.remove('open');});
-    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+    burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-controls','mobileMenu');
+    function setMenu(o){mm.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';if(o&&close)close.focus();else if(!o)burger.focus();}
+    burger.addEventListener('click',function(){setMenu(!mm.classList.contains('open'));});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open'))setMenu(false);});
+    if(close)close.addEventListener('click',function(){setMenu(false);});
+    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
   }
   // reveal
   var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});

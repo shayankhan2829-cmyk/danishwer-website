@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Applications | Danishwer</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://danishwer.com/apply.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danishwer">
+<meta property="og:title" content="Applications | Danishwer">
+<meta property="og:description" content="Cohort 01 has been selected. Find out how selection worked and how to hear about the next application window.">
+<meta property="og:url" content="https://danishwer.com/apply.html">
+<meta property="og:image" content="https://danishwer.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <meta name="description" content="Cohort 01 has been selected. Find out how selection worked and how to hear about the next application window.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,8 +89,8 @@ header.nav{position:fixed;top:0;left:0;right:0;z-index:100}
 .mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(250,251,252,.97);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
-.mobile-menu.open{opacity:1;pointer-events:auto}
+  gap:6px;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;padding:20px}
+.mobile-menu.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s}
 .mobile-menu a.nav-link{font-family:"Fraunces";font-size:1.6rem;padding:10px 20px;
   color:var(--ink);border-radius:16px;transition:.2s}
 .mobile-menu a.nav-link:hover,.mobile-menu a.nav-link.active{color:var(--blue);background:rgba(37,99,235,.07)}
@@ -103,8 +114,9 @@ footer a:hover{color:#fff}
 .foot-call:hover{background:rgba(47,168,98,.24);color:#a3f0c3!important}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:50px;padding-top:22px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  font-size:.84rem;color:#5c6b82}
+  font-size:.84rem;color:#9aa8bf}
 
+@media(max-width:900px){body{padding-bottom:84px}}
 /* FAB */
 .fab{position:fixed;bottom:22px;right:22px;z-index:90;display:none;align-items:center;
   gap:9px;background:var(--grad);color:#fff;padding:14px 22px;border-radius:999px;
@@ -362,7 +374,7 @@ footer a:hover{color:#fff}
     <div class="note-box reveal">
       <span class="eyebrow">Stay informed</span>
       <h2 style="font-size:1.8rem;margin:10px 0 12px">The next application window</h2>
-      <p>When a new window opens, we will announce it on Instagram and on this website. If you have questions in the meantime, write to us.</p>
+      <p>Applications are closed for now. Dates for the next cohort will be announced with the next batch, on Instagram and on this website. If you have questions in the meantime, write to us.</p>
       <div class="cta-row" style="margin-top:20px">
         <a class="btn btn-primary" href="https://www.instagram.com/danishweredu/">Follow @danishweredu</a>
         <a class="btn btn-ghost" href="mailto:danishweredu@gmail.com">Email us</a>
@@ -387,7 +399,7 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h5>Our work</h5>
-        <a href="programs.html">How It Works</a><a href="programs.html">Who We Support</a>
+        <a href="programs.html">How It Works</a><a href="programs.html#criteria">Who We Support</a>
         <a href="apply.html">Applications</a>
       </div>
       <div>
@@ -398,7 +410,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 Danishwer. All rights reserved.</span>
-      <span>Verified &bull; Transparent &bull; Accountable</span>
+      <span>Every case verified. Every fee paid directly to the university.</span>
     </div>
   </div>
 </footer>
@@ -410,9 +422,12 @@ footer a:hover{color:#fff}
   // mobile menu
   var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu'),close=document.getElementById('mCloseBtn');
   if(burger&&mm){
-    burger.addEventListener('click',function(){mm.classList.toggle('open');});
-    if(close)close.addEventListener('click',function(){mm.classList.remove('open');});
-    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+    burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-controls','mobileMenu');
+    function setMenu(o){mm.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';if(o&&close)close.focus();else if(!o)burger.focus();}
+    burger.addEventListener('click',function(){setMenu(!mm.classList.contains('open'));});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open'))setMenu(false);});
+    if(close)close.addEventListener('click',function(){setMenu(false);});
+    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
   }
   // reveal
   var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});
