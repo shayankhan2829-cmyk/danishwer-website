@@ -276,6 +276,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .elig li>span{flex:1}
 @media(min-width:601px) and (max-width:900px){.cards-auto>.c-card:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:600px){.nav-inner{margin:10px}.hero-trust{flex-wrap:nowrap;gap:16px;align-items:flex-start}}
+.cform{display:flex;flex-direction:column;gap:14px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.cform input,.cform textarea{width:100%;font:400 1rem "Hanken Grotesk",sans-serif;color:var(--ink);background:#fff;border:1px solid #cfd8e6;border-radius:12px;padding:12px 14px}
+.cform textarea{resize:vertical;min-height:110px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.cform .btn{justify-content:center;width:100%}
+.cform .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cf-status{font-weight:600;font-size:.93rem;color:var(--green)}
+.cf-status:empty{display:none}
+.cf-status.bad{color:#b4233c}
+.cform .cf-note{font-size:.85rem;color:var(--muted)}
+.cf-note a{color:var(--blue);text-decoration:underline}
+@media(min-width:901px){.contact-grid{align-items:start}}
+@media(max-width:600px){.cf-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -335,9 +350,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       </div>
       <div class="contact-form reveal">
         <h3 style="margin-bottom:6px;font-size:1.6rem">Write to us</h3>
-        <p style="color:var(--muted);margin-bottom:24px;font-size:.97rem">Send us a short message and a way to reach you. We will reply personally.</p>
-        <a class="btn btn-primary" href="mailto:danishweredu@gmail.com" style="width:100%;justify-content:center">Email danishweredu@gmail.com</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/danishweredu/" style="width:100%;justify-content:center;margin-top:12px">Message us on Instagram</a>
+        <p style="color:var(--muted);margin-bottom:22px;font-size:.97rem">Send us a short message and a way to reach you. We will reply personally.</p>
+        <form id="cform" class="cform" action="contact.php" method="post">
+          <div class="cf-row">
+            <label>Your name<input name="name" type="text" required maxlength="100" autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+          </div>
+          <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+          <label>Message<textarea name="message" required maxlength="4000" rows="4"></textarea></label>
+          <input class="cf-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+          <p class="cf-note">We use these details only to reply to you. You can also write to <a href="mailto:danishweredu@gmail.com">danishweredu@gmail.com</a> or message us on <a href="https://www.instagram.com/danishweredu/">Instagram</a>.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -422,6 +447,28 @@ document.querySelectorAll('.faq-q').forEach(function(btn){
     if(!wasOpen)item.classList.add('open');
   });
 });
+</script>
+<script>
+(function(){
+  var f=document.getElementById('cform'),out=f.querySelector('.cf-status'),btn=f.querySelector('button');
+  function say(t,bad){out.textContent=t;out.classList.toggle('bad',!!bad);}
+  var q=new URLSearchParams(location.search).get('sent');
+  if(q==='1')say('Thank you. Your message has been sent.');
+  if(q==='0')say('Your message could not be sent. Please email us instead.',true);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);btn.disabled=true;say('Sending...');
+    fetch('contact.php',{method:'POST',body:d,headers:{Accept:'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){if(!j.ok)throw 0;f.reset();say('Thank you. Your message has been sent. We will reply personally.');})
+      .catch(function(){
+        var body=d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email')+'\n'+d.get('phone');
+        say('We could not send it from the website, so we have opened it in your email app. Please press send there.',true);
+        location.href='mailto:danishweredu@gmail.com?subject='+encodeURIComponent('Website message from '+d.get('name'))+'&body='+encodeURIComponent(body);
+      })
+      .then(function(){btn.disabled=false;});
+  });
+})();
 </script>
 </body>
 </html>
