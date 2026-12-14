@@ -418,6 +418,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .outcome{flex-direction:column;gap:14px}
 .outcome ol{justify-content:center}
 @media(max-width:700px){.outcome{align-items:flex-start}.outcome ol{justify-content:flex-start}}
+/* slider dots stay true circles */
+.qs-nav>button{flex:0 0 44px}
+.qs-dots button,.qs-dots button:hover{background:none;color:inherit;border:0;border-radius:6px}
+.qs-dots button::before,.qs-dots button.on::before{width:10px;height:10px;border-radius:50%}
+.qs-dots button.on::before{width:12px;height:12px;background:var(--blue)}
+.qs-dots button:not(.on):hover::before{background:#aebbd0}
+.qs-dots button:focus-visible{outline:none}
+.qs-dots button:focus-visible::before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.qs-dots button.on{width:26px}
+@media(max-width:600px){.qs-dots button,.qs-dots button.on{width:20px}}
 </style>
 </head>
 <body>
